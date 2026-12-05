@@ -1,5 +1,5 @@
 import React,{useState} from "https://esm.sh/react@18.3.1";
-import {html} from "./main.jsx";
+import {html} from "./ui.js";
 import Header from "./components/Header.jsx";import Toolbar from "./components/Toolbar.jsx";import TouchActionBar from "./components/TouchActionBar.jsx";import Outliner from "./components/Outliner.jsx";import PropertiesPanel from "./components/PropertiesPanel.jsx";import Viewport from "./engine/Viewport.jsx";import {createPrimitive} from "./engine/meshData.js";import {exportGLB,exportOBJ} from "./engine/exporter.js";
 export default function App(){
  const initial=()=>[{...createPrimitive("Cube"),id:"object-1",name:"Cube",location:[0,0,0],rotation:[0,0,0],scale:[1,1,1],material:{color:"#8b9caf",metallic:.12,roughness:.42,emission:0}}];
