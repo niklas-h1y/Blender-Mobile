@@ -1,2 +1,2 @@
-import React from "https://esm.sh/react@18.3.1";import{html}from"../main.jsx";
+import React from "react";import{html}from"../ui.js";
 export default function Outliner({objects,activeId,setActiveId,removeObject}){return html`<section className="panel outliner"><div className="panel-heading">▸ Scene Collection</div><div className="object-list">${objects.map(o=>html`<div className=${"object-row "+(o.id===activeId?"active":"")}><button className="object-select" onClick={()=>setActiveId(o.id)}><span>◇</span>${o.name}</button><button className="delete-object" title="Delete object" onClick={()=>removeObject(o.id)}>×</button></div>`)}</div></section>`;}
