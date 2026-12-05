@@ -1,0 +1,3 @@
+// Lightweight non-destructive modifier helpers. Results preserve indexed topology.
+export function applyScale(mesh,scale){return{...mesh,vertices:mesh.vertices.map(v=>v.map((n,i)=>n*scale[i]))};}
+export function recalculateBounds(vertices){const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];vertices.forEach(v=>v.forEach((n,i)=>{min[i]=Math.min(min[i],n);max[i]=Math.max(max[i],n);}));return{min,max};}
