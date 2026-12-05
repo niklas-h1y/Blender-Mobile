@@ -1,8 +1,8 @@
-import React,{useEffect,useRef}from"https://esm.sh/react@18.3.1";
-import*as THREE from"https://esm.sh/three@0.169.0";
-import{OrbitControls}from"https://esm.sh/three@0.169.0/examples/jsm/controls/OrbitControls.js";
-import{TransformControls}from"https://esm.sh/three@0.169.0/examples/jsm/controls/TransformControls.js";
-import{html}from"../main.jsx";import{toBufferGeometry,edgesOf}from"./meshData.js";
+import React,{useEffect,useRef}from"react";
+import*as THREE from"three";
+import{OrbitControls}from"three/addons/controls/OrbitControls.js";
+import{TransformControls}from"three/addons/controls/TransformControls.js";
+import{html}from"../ui.js";import{toBufferGeometry,edgesOf}from"./meshData.js";
 export default function Viewport({objects,activeId,setActiveId,mode,subMode,tool,updateObject}){const host=useRef(null),api=useRef(null),latest=useRef({});latest.current={objects,activeId,mode,subMode,tool,updateObject,setActiveId};
  useEffect(()=>{const el=host.current,scene=new THREE.Scene();scene.background=new THREE.Color("#292c31");const camera=new THREE.PerspectiveCamera(45,1,.1,1000);camera.position.set(6,5,8);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,0);const grid=new THREE.GridHelper(20,20,"#555b64","#3c4149");scene.add(grid);scene.add(new THREE.AmbientLight(0xffffff,.65));const light=new THREE.DirectionalLight(0xffffff,2.1);light.position.set(5,9,6);light.castShadow=true;scene.add(light);
