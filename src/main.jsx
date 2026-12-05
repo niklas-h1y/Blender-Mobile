@@ -31,7 +31,7 @@ class AppErrorBoundary extends React.Component {
   }
 }
 
-createRoot(document.getElementById("root")).render(html`<AppErrorBoundary><App /></AppErrorBoundary>`);
+createRoot(document.getElementById("root")).render(html`<${AppErrorBoundary}><${App} /></${AppErrorBoundary}>`);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
