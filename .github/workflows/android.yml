@@ -20,13 +20,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Install Capacitor
+      - name: Install dependencies
         run: npm install
-      - name: Stage static web app
+      - name: Build web app
+        run: npm run build
+      - name: Stage production web assets
         run: |
           mkdir -p www
-          cp index.html www/
-          cp -R src public www/
+          cp -R dist/. www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web assets
