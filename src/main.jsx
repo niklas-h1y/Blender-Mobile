@@ -5,5 +5,5 @@ import App from "./App.jsx";
 export const html = htm.bind(React.createElement);
 createRoot(document.getElementById("root")).render(html`<App />`);
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./public/sw.js", {scope:"./"}).catch(console.error));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(console.error));
 }
