@@ -1,4 +1,4 @@
-import React from "https://esm.sh/react@18.3.1";import{html}from"../main.jsx";
+import React from "react";import{html}from"../ui.js";
 export default function PropertiesPanel({object,updateObject}){const vec=(label,key)=>html`<div className="property-row"><label>${label}</label><div className="vector-inputs">${["X","Y","Z"].map((axis,i)=>html`<label className="axis axis-${axis}"><span>${axis}</span><input type="number" step="0.1" value={Number(object[key]?.[i]??0).toFixed(2)} onChange={e=>{const v=[...(object[key]??[0,0,0])];v[i]=Number(e.target.value);updateObject(object.id,{[key]:v})}}/></label>`)}</div></div>`;
  const mat=object.material??{};const setMat=(k,v)=>updateObject(object.id,{material:{...mat,[k]:v}});
  const slider=(label,key,min,max,step)=>html`<div className="slider-row"><div><label>${label}</label><output>${Number(mat[key]??0).toFixed(2)}</output></div><input type="range" min=${min} max=${max} step=${step} value=${mat[key]??0} onChange={e=>setMat(key,Number(e.target.value))}/></div>`;
