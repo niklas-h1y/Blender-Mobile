@@ -1,0 +1,7 @@
+{
+  "appId": "com.blenderlite.app",
+  "appName": "Blender Lite",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
