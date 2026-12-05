@@ -15,7 +15,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -23,6 +22,11 @@ jobs:
           java-version: 17
       - name: Install Capacitor
         run: npm install
+      - name: Stage static web app
+        run: |
+          mkdir -p www
+          cp index.html www/
+          cp -R src public www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web assets
